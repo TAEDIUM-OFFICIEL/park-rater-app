@@ -1,0 +1,130 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+react {
+    autolinkLibrariesWithApp()
+}
+
+def keystorePropertiesFile = rootProject.file("app/keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def discordSdkDir = layout.buildDirectory.dir("discord-sdk")
+def localPropertiesFile = rootProject.file("local.properties")
+def localProperties = new Properties()
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+def discordAppId = (localProperties['DISCORD_APP_ID'] ?: System.getenv('DISCORD_APP_ID') ?: '').trim()
+
+android {
+    namespace "com.parkrater.app"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId "com.parkrater.app"
+        minSdk rootProject.ext.minSdkVersion
+        targetSdk rootProject.ext.targetSdkVersion
+        versionCode 56
+        versionName "2.6.19"
+
+        buildConfigField "int", "VERSION_CODE_INT", "${versionCode}"
+        buildConfigField "String", "VERSION_NAME_STR", "\"${versionName}\""
+        buildConfigField "String", "DISCORD_APP_ID_STR", "\"${discordAppId}\""
+        manifestPlaceholders = [
+            discordAuthScheme: discordAppId ? "discord-${discordAppId}" : "discord-unconfigured"
+        ]
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProperties['PARKRATER_RELEASE_STORE_FILE']) {
+                storeFile file(keystoreProperties['PARKRATER_RELEASE_STORE_FILE'])
+                storePassword keystoreProperties['PARKRATER_RELEASE_STORE_PASSWORD']
+                keyAlias keystoreProperties['PARKRATER_RELEASE_KEY_ALIAS']
+                keyPassword keystoreProperties['PARKRATER_RELEASE_KEY_PASSWORD']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            signingConfig keystoreProperties['PARKRATER_RELEASE_STORE_FILE'] ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
+    // Pont JNI C pur vers le Discord Social SDK (src/main/cpp/discord)
+    ndkVersion rootProject.ext.ndkVersion
+    defaultConfig {
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=none",
+                    "-DDISCORD_SDK_ROOT=${discordSdkDir.get().asFile.absolutePath.replace('\\', '/')}"
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+}
+
+def prepareDiscordSdk = tasks.register("prepareDiscordSdk") {
+    def aarFile = file("libs/discord_partner_sdk.aar")
+    def outputDir = discordSdkDir.get().asFile
+    inputs.file(aarFile)
+    outputs.dir(outputDir)
+    doLast {
+        project.delete(outputDir)
+        project.copy {
+            from(zipTree(aarFile)) {
+                include("jni/*/libdiscord_partner_sdk.so")
+                eachFile { f ->
+                    f.path = f.path.replaceFirst("^jni/", "")
+                }
+                includeEmptyDirs = false
+            }
+            into(outputDir)
+        }
+    }
+}
+preBuild.dependsOn(prepareDiscordSdk)
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("com.facebook.react:hermes-android")
+    implementation("androidx.documentfile:documentfile:1.0.1")
+    implementation("androidx.browser:browser:1.8.0")
+    implementation(files("libs/discord_partner_sdk.aar"))
+
+    // Robolectric n'expose JUnit qu'au runtime : sans cette ligne tout
+    // src/test/ echoue a la compilation sur "Unresolved reference: junit".
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+}

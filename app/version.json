@@ -1,0 +1,13 @@
+{
+  "version": "2.6.19",
+  "buildNumber": 56,
+  "apkUrl": "https://github.com/<TON_PSEUDO>/<TON_DEPOT>/releases/latest/download/app-release.apk",
+  "apkSizeBytes": 0,
+  "apkSha256": "",
+  "mandatory": false,
+  "releasedAt": "2026-12-18T21:35:00.000Z",
+  "releaseNotes": {
+    "fr": "Version 2.6.19 : connexion Google et Discord intégrée dans l'application, notifications 23h/8h et Rich Presence.",
+    "en": "Version 2.6.19: in-app Google & Discord sign-in, 23h/8h timers and Discord Rich Presence."
+  }
+}

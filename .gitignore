@@ -1,0 +1,33 @@
+# Node / React Native
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Android
+app/android/.gradle/
+app/android/.cxx/
+app/android/app/.cxx/
+app/android/app/build/
+app/android/build/
+app/android/local.properties
+*.apk
+*.aab
+*.hprof
+*.keystore
+!app/android/app/debug.keystore
+*.jks
+app/android/app/keystore.properties
+
+# iOS / macOS
+.DS_Store
+app/ios/Pods/
+app/ios/build/
+DerivedData/
+xcuserdata/
+*.ipa
+*.xcarchive
+**/.xcode.env.local
+
+# IDE
+.idea/
+.vscode/
