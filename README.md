@@ -32,26 +32,6 @@ Park Rater App permet d'utiliser **Park Rater** sur téléphone comme une vérit
 | `/games` ou mini-jeux | ![Manette Mini-jeux](discord-assets/games.png) | **Fait des mini-jeux** · **Arriverez-vous à le battre ?** | `Joue aux jeux !` + `Rejoindre notre Discord` |
 | Reste du site | ![Logo Park Rater](discord-assets/logo.png) | **Navigue sur Park Rater** · **Tu connais pas ? Rejoins-nous !** | `Visiter le site` + `Rejoindre notre Discord` |
 
-*(Remarque : sur Discord, les boutons personnalisés d'un profil sont visibles par les autres utilisateurs sur Discord PC / Web, pas sur sa propre carte de profil.)*
-
----
-
-## Aperçu de l'application (Captures d'écran)
-
-Ajoute tes captures d'écran dans le dossier `docs/screenshots/` avec les noms ci-dessous pour les afficher ici :
-
-- **Accueil / Vue TCG** : `docs/screenshots/accueil-tcg.png`
-  ![Accueil TCG](docs/screenshots/accueil-tcg.png)
-
-- **Paramètres et minuteurs (23h / 8h)** : `docs/screenshots/parametres-timers.png`
-  ![Paramètres et minuteurs](docs/screenshots/parametres-timers.png)
-
-- **Paramètres Discord Rich Presence** : `docs/screenshots/parametres-discord.png`
-  ![Paramètres Discord](docs/screenshots/parametres-discord.png)
-
-- **Rendu sur le profil Discord** : `docs/screenshots/profil-discord.png`
-  ![Rendu profil Discord](docs/screenshots/profil-discord.png)
-
 ---
 
 ## Installation sur Android
