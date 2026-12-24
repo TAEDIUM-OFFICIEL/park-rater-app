@@ -40,7 +40,7 @@ const TIMER_META: Record<
   parc: {
     id: 7001,
     title: 'Récolte Parc disponible !',
-    body: 'Ta récolte de parc sur Park Rater est prête (cycle de 23h).',
+    body: 'Ta récolte de parc sur Park Rater est prête.',
     defaultHours: 23,
     repeatHours: 23,
     defaultRepeat: true,
@@ -48,7 +48,7 @@ const TIMER_META: Record<
   booster: {
     id: 7002,
     title: 'Booster offert prêt !',
-    body: "Ton booster de cartes offert sur Park Rater est disponible (1 toutes les 8h, max 2).",
+    body: 'Ton booster de cartes offert sur Park Rater est disponible.',
     defaultHours: 8,
     repeatHours: 8,
     defaultRepeat: true,

@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.parkrater.app.MainActivity
@@ -27,6 +28,7 @@ class BoosterNotificationReceiver : BroadcastReceiver() {
         const val EXTRA_BODY = "extra_body"
         const val DEFAULT_TITLE = "Booster prêt !"
         const val DEFAULT_BODY = "Ton booster de cartes Park Rater est disponible à l'ouverture."
+        const val PARK_RATER_RED = 0xFFA3162B.toInt()
 
         fun ensureChannel(context: Context) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -38,6 +40,8 @@ class BoosterNotificationReceiver : BroadcastReceiver() {
                         NotificationManager.IMPORTANCE_HIGH,
                     ).apply {
                         description = "Rappels automatiques et manuels pour la récolte et les boosters"
+                        enableLights(true)
+                        lightColor = PARK_RATER_RED
                     }
                     manager.createNotificationChannel(channel)
                 }
@@ -57,11 +61,15 @@ class BoosterNotificationReceiver : BroadcastReceiver() {
             val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
             val contentIntent = PendingIntent.getActivity(context, notificationId, launchIntent, pendingFlags)
+            val largeIcon = BitmapFactory.decodeResource(context.resources, R.drawable.notif_large_icon)
 
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_notif_park_rater)
+                .setLargeIcon(largeIcon)
+                .setColor(PARK_RATER_RED)
                 .setContentTitle(title)
                 .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .setContentIntent(contentIntent)

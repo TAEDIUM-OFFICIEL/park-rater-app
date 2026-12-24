@@ -8,6 +8,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -594,8 +595,12 @@ class DiscordRpcService : Service(), DiscordSocialBridge.ServiceListener {
         val contentPending = PendingIntent.getActivity(this, 0, launchIntent, pFlags)
         val stopPending = PendingIntent.getService(this, 1, stopIntent, pFlags)
 
+        val largeIcon = BitmapFactory.decodeResource(resources, R.drawable.notif_large_icon)
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notif_park_rater)
+            .setLargeIcon(largeIcon)
+            .setColor(0xFF540D1C.toInt())
+            .setColorized(true)
             .setContentTitle("Discord Rich Presence actif")
             .setContentText("$activityName · $stateText")
             .setPriority(NotificationCompat.PRIORITY_LOW)

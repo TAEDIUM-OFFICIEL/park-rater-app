@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Rounded vertical TCG card with 4-point sparkle cutout -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7,2 L17,2 C18.38,2 19.5,3.12 19.5,4.5 L19.5,19.5 C19.5,20.88 18.38,22 17,22 L7,22 C5.62,22 4.5,20.88 4.5,19.5 L4.5,4.5 C4.5,3.12 5.62,2 7,2 Z M12,6.4 C12.45,9.7 13.7,11.15 16.6,12 C13.7,12.85 12.45,14.3 12,17.6 C11.55,14.3 10.3,12.85 7.4,12 C10.3,11.15 11.55,9.7 12,6.4 Z" />
+</vector>

@@ -1,13 +1,13 @@
 {
-  "version": "2.6.19",
-  "buildNumber": 56,
-  "apkUrl": "https://github.com/<TON_PSEUDO>/<TON_DEPOT>/releases/latest/download/app-release.apk",
-  "apkSizeBytes": 0,
-  "apkSha256": "",
+  "version": "2.6.20",
+  "buildNumber": 57,
+  "apkUrl": "https://github.com/TAEDIUM-OFFICIEL/park-rater-app/releases/latest/download/app-release.apk",
+  "apkSizeBytes": 95703087,
+  "apkSha256": "b1f3b6516a97436fd16995b1d4467dc38696ea5fac96254f3a3ac5ca4ff8b1ec",
   "mandatory": false,
-  "releasedAt": "2026-12-18T21:35:00.000Z",
+  "releasedAt": "2026-12-24T17:59:00.000Z",
   "releaseNotes": {
-    "fr": "Version 2.6.19 : connexion Google et Discord intégrée dans l'application, notifications 23h/8h et Rich Presence.",
-    "en": "Version 2.6.19: in-app Google & Discord sign-in, 23h/8h timers and Discord Rich Presence."
+    "fr": "Version 2.6.20 : nouvelles icônes de notification Park Rater TCG, thème rouge bordeaux sur les notifications et textes de rappel épurés.",
+    "en": "Version 2.6.20: new Park Rater TCG notification icons, burgundy red notification styling, and cleaner reminder messages."
   }
 }
