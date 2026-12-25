@@ -1,13 +1,13 @@
 {
-  "version": "2.6.20",
-  "buildNumber": 57,
+  "version": "2.6.21",
+  "buildNumber": 58,
   "apkUrl": "https://github.com/TAEDIUM-OFFICIEL/park-rater-app/releases/latest/download/app-release.apk",
-  "apkSizeBytes": 95703087,
-  "apkSha256": "b1f3b6516a97436fd16995b1d4467dc38696ea5fac96254f3a3ac5ca4ff8b1ec",
+  "apkSizeBytes": 95758892,
+  "apkSha256": "f85d2590ef71bd327b1f82fb695b98c36439d6084e7cecf6f4286d16ebcecc60",
   "mandatory": false,
-  "releasedAt": "2026-12-24T17:59:00.000Z",
+  "releasedAt": "2026-12-25T01:02:00.000Z",
   "releaseNotes": {
-    "fr": "Version 2.6.20 : nouvelles icônes de notification Park Rater TCG, thème rouge bordeaux sur les notifications et textes de rappel épurés.",
-    "en": "Version 2.6.20: new Park Rater TCG notification icons, burgundy red notification styling, and cleaner reminder messages."
+    "fr": "Version 2.6.21 : refonte complète des paramètres par catégories au style authentique Park Rater TCG (fond étoilé animé, police Young Serif, cadres dorés), notifications simplifiées et ouverture externe du site.",
+    "en": "Version 2.6.21: redesigned categorized settings matching Park Rater TCG (animated starfield backdrop, Young Serif typography, gold-framed panels), streamlined notifications, and external browser launch."
   }
 }

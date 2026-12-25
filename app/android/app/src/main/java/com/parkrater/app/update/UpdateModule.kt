@@ -280,4 +280,34 @@ class UpdateModule(private val reactContext: ReactApplicationContext) :
             promise.reject("INSTALL_ERROR", e.message ?: "unknown", e)
         }
     }
+
+    @ReactMethod
+    fun openInExternalBrowser(url: String, promise: Promise) {
+        try {
+            val uri = Uri.parse(url)
+            val pm = reactContext.packageManager
+            val probe = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"))
+                .addCategory(Intent.CATEGORY_BROWSABLE)
+
+            val defaultPkg = pm.resolveActivity(probe, PackageManager.MATCH_DEFAULT_ONLY)
+                ?.activityInfo?.packageName
+                ?.takeIf { it.isNotBlank() && it != reactContext.packageName && it != "android" }
+
+            val browserPkg = defaultPkg ?: pm.queryIntentActivities(probe, PackageManager.MATCH_ALL)
+                .mapNotNull { it.activityInfo?.packageName }
+                .firstOrNull { it.isNotBlank() && it != reactContext.packageName && it != "android" }
+
+            val targetIntent = Intent(Intent.ACTION_VIEW, uri).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (browserPkg != null) {
+                    setPackage(browserPkg)
+                }
+            }
+            reactContext.startActivity(targetIntent)
+            promise.resolve(true)
+        } catch (e: Exception) {
+            promise.reject("OPEN_BROWSER_ERROR", e.message ?: "unknown", e)
+        }
+    }
 }

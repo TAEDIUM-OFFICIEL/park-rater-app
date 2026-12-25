@@ -28,8 +28,8 @@ android {
         applicationId "com.parkrater.app"
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
-        versionCode 57
-        versionName "2.6.20"
+        versionCode 58
+        versionName "2.6.21"
 
         buildConfigField "int", "VERSION_CODE_INT", "${versionCode}"
         buildConfigField "String", "VERSION_NAME_STR", "\"${versionName}\""

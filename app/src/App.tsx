@@ -49,7 +49,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle="light-content" backgroundColor="#140406" />
+      <StatusBar barStyle="light-content" backgroundColor="#2C070F" />
       <AddressProvider>
         <BrowserScreen />
       </AddressProvider>

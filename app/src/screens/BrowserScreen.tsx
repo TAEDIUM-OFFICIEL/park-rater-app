@@ -6,9 +6,7 @@ import {
   BackHandler,
   Platform,
   Modal,
-  TouchableOpacity,
   ActivityIndicator,
-  PlatformColor,
   DeviceEventEmitter,
   Linking,
 } from 'react-native';
@@ -18,12 +16,11 @@ import type { WebViewNavigation } from 'react-native-webview';
 import WebViewBrowser, { type WebViewBrowserRef } from '../components/WebViewBrowser';
 import BrowserToolbar from '../components/BrowserToolbar';
 import IOSBrowserToolbar from '../components/ios/IOSBrowserToolbar';
-import AppButton from '../components/AppButton';
 import MiniPill from '../components/MiniPill';
 import MirrorErrorScreen from '../components/MirrorErrorScreen';
 import { useBrowserUIPrefs } from '../hooks/useBrowserUIPrefs';
 import { useAddress } from '../context/AddressContext';
-import SettingsScreen from './SettingsScreen';
+import SettingsScreen, { type SettingsScreenRef } from './SettingsScreen';
 import {
   DEBUG_PREFS_CHANGED_EVENT,
   DEBUG_SYNC_TOAST_EVENT,
@@ -39,6 +36,7 @@ const NETWORK_RETRY_DELAY_MS = 1000;
 export default function BrowserScreen() {
   const insets = useSafeAreaInsets();
   const webViewRef = useRef<WebViewBrowserRef>(null);
+  const settingsRef = useRef<SettingsScreenRef>(null);
   const { prefs: uiPrefs } = useBrowserUIPrefs();
   const { config, isLoading, refresh } = useAddress();
 
@@ -121,7 +119,9 @@ export default function BrowserScreen() {
 
     const handler = BackHandler.addEventListener('hardwareBackPress', () => {
       if (settingsVisible) {
-        setSettingsVisible(false);
+        if (!settingsRef.current?.handleBackPress()) {
+          setSettingsVisible(false);
+        }
         return true;
       }
       if (canGoBack) {
@@ -202,7 +202,7 @@ export default function BrowserScreen() {
   if (isLoading || !config) {
     return (
       <View style={[styles.container, styles.centered, { paddingTop: insets.top }]}>
-        <ActivityIndicator size="large" color="#8b5cf6" />
+        <ActivityIndicator size="large" color="#F3D27A" />
       </View>
     );
   }
@@ -260,38 +260,15 @@ export default function BrowserScreen() {
       <Modal
         visible={settingsVisible}
         animationType="slide"
-        onRequestClose={closeSettings}>
-        <View style={[styles.modalContainer, { paddingTop: insets.top }]}>
-          {Platform.OS === 'ios' ? (
-            // Pas de surface en verre sous le bouton : Liquid Glass ne doit
-            // pas s'empiler sur une autre couche de verre.
-            <View style={styles.modalHeaderIOS}>
-              <AppButton
-                title="Fermer"
-                compact
-                accessibilityLabel="Fermer les paramètres"
-                onPress={closeSettings}
-                style={styles.closeButtonIOS}
-              />
-              <Text style={styles.modalTitle}>Paramètres</Text>
-              <View style={styles.closeButtonIOS} />
-            </View>
-          ) : (
-            <View style={styles.modalHeader}>
-              <TouchableOpacity onPress={closeSettings} style={styles.closeButton}>
-                <Text style={styles.closeText}>Fermer</Text>
-              </TouchableOpacity>
-              <Text style={styles.modalTitle}>Paramètres</Text>
-              <View style={styles.closeButton} />
-            </View>
-          )}
+        onRequestClose={() => {
+          if (!settingsRef.current?.handleBackPress()) {
+            closeSettings();
+          }
+        }}>
+        <View style={[styles.modalContainer, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
           <SettingsScreen
-            onVisitSite={() => {
-              closeSettings();
-              if (activeUrl) {
-                webViewRef.current?.loadUrl(activeUrl);
-              }
-            }}
+            ref={settingsRef}
+            onClose={closeSettings}
           />
         </View>
       </Modal>
@@ -327,7 +304,7 @@ export default function BrowserScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#140406',
+    backgroundColor: '#2C070F',
   },
   centered: {
     justifyContent: 'center',
@@ -338,67 +315,30 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: '#140406',
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    backgroundColor: '#22060a',
-    borderBottomWidth: 1,
-    borderBottomColor: '#450d14',
-  },
-  modalHeaderIOS: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    minHeight: 56,
-  },
-  modalTitle: {
-    color: Platform.OS === 'ios' ? PlatformColor('labelColor') : '#ffffff',
-    fontSize: 17,
-    fontWeight: '600',
-  },
-  closeButton: {
-    width: 60,
-    minHeight: 44,
-    justifyContent: 'center',
-  },
-  closeButtonIOS: {
-    width: 100,
-  },
-  closeText: {
-    color: Platform.OS === 'ios' ? PlatformColor('systemRedColor') : '#f87171',
-    fontSize: 15,
-    fontWeight: '500',
+    backgroundColor: '#2C070F',
   },
   perfPopup: {
     position: 'absolute',
     left: 10,
-    backgroundColor: 'rgba(20, 4, 6, 0.88)',
-    borderColor: '#d4af37',
+    backgroundColor: 'rgba(44, 7, 15, 0.92)',
+    borderColor: '#E2C255',
     borderWidth: 1,
-    borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
     zIndex: 20,
     elevation: 8,
   },
   perfText: {
-    color: '#f3d27a',
+    color: '#E2C255',
     fontSize: 11,
     fontWeight: '700',
   },
   syncToast: {
     position: 'absolute',
     alignSelf: 'center',
-    backgroundColor: 'rgba(143, 22, 33, 0.94)',
-    borderColor: '#d4af37',
+    backgroundColor: 'rgba(60, 10, 19, 0.96)',
+    borderColor: '#E2C255',
     borderWidth: 1,
-    borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 7,
     zIndex: 21,
